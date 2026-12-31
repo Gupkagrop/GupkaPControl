@@ -1,0 +1,48 @@
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*secret*
+
+# Python and uv environments / caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Local AI models, audio caches, and user overrides
+models/
+*.onnx
+*.gguf
+*.bin
+*.wav
+*.mp3
+config.local.json
+
+# Ephemeral agent and worktree artifacts
+repomix-output.*
+.worktrees/
+
+# Logs, IDE, and Windows OS files
+*.log
+tmp/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+[Dd]esktop.ini
+$RECYCLE.BIN/

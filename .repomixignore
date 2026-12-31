@@ -1,0 +1,42 @@
+# Repomix AST ignore rules for Python workspace
+
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+htmlcov/
+
+# Models and binary assets
+models/
+*.onnx
+*.gguf
+*.bin
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.svg
+*.webp
+*.zip
+*.tar.gz
+
+# Tests and ephemeral artifacts
+tests/
+repomix-output.*
+.worktrees/
+TASK.md
+.git/
+.idea/
+.vscode/

@@ -1,0 +1,20 @@
+# Исключения индексации рабочего пространства Antigravity для Python/Windows
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+htmlcov/
+models/
+*.onnx
+*.gguf
+*.bin
+*.wav
+*.mp3
+*.log
+repomix-output.*
+.worktrees/

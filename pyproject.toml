@@ -1,0 +1,55 @@
+[project]
+name = "gupka-pcontrol"
+version = "0.1.0"
+description = "Local voice-controlled AI assistant for Windows PC control via MCP"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.10,<3",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=2.0"]
+mcp = ["mcp>=1.20"]
+voice = [
+    "tinyasr-kit>=0.1.0",
+    "supertonic>=1.3.1",
+    "sounddevice>=0.5.0",
+    "pynput>=1.8.0",
+]
+ui = ["PySide6>=6.9"]
+all = ["gupka-pcontrol[llm,mcp,voice,ui]"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+    "mypy>=1.15",
+]
+
+[project.scripts]
+gupka-pcontrol = "gupka_pcontrol.__main__:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gupka_pcontrol"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
